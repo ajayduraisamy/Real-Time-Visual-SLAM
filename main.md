@@ -1,58 +1,42 @@
-# HER2 AI Drug Discovery – Easy English Presentation Guide
+# HER2 AI Drug Discovery – Full Project Explanation
 
-**Project title:** AI-Based Framework for HER2-Targeted Small-Molecule Drug Discovery and Validation  
-**Presentation time:** About 10 minutes  
-**Writing style:** Simple spoken English  
-**Main workflow:** Five steps, followed by the Final HER2 Molecular Analysis Report  
+**Project title:** AI-Based Framework for HER2-Targeted Small-Molecule Drug Discovery and Validation
+
+**Writing style:** Simple English
+
+**Main workflow:** Five steps
+
 **Separate tool:** Reaction NLP
+
+**Important:** This guide explains the folders and files shown in the uploaded project tree. A file name tells us its likely purpose, but it does not prove every line of code inside it.
 
 ---
 
-## How to use this guide
+# PART A – What is this project?
 
-- Read the sentences under **SAY** during your presentation.
-- Follow the actions under **SHOW** while using the website.
-- Use the **Easy meanings** section to understand technical words.
-- Use the **Viva questions** section to prepare for questions.
-- Do not try to memorise every technical detail.
-- Speak slowly and pause after each main point.
-- Use a completed example molecule during the live demo.
-- Do not start a long docking job for the first time in front of the panel.
-- Keep the five-step workflow as it is.
-- Explain Reaction NLP as a separate tool.
-- Explain ReactionT5v2, Z3, and ChemBERTa as supporting backend tools, not as extra steps in the main workflow.
+## 1. Project introduction
 
-# PART A – Simple 10-minute presentation
-
-## 0:00–0:40 – Introduction
-
-**SAY:**
-
-Good morning everyone.
-
-Today I am presenting our project, **AI-Based Framework for HER2-Targeted Small-Molecule Drug Discovery and Validation**.
-
-In simple words, this is a website that helps researchers study small chemical molecules for HER2-related cancer research.
+Our project is a website for studying chemical molecules for HER2-related cancer research.
 
 A user can enter a molecule.
 
-Our system checks the molecule, predicts its possible HER2 activity, checks its properties, creates changed versions, and studies how they may fit into the HER2 protein.
+The system checks the molecule.
 
-The main workflow has five steps.
+It predicts its possible activity against HER2.
 
-After that, the system shows a final report.
+It checks other properties of the molecule.
+
+It creates changed versions of the molecule.
+
+It estimates how the molecule may fit into the HER2 protein.
+
+The system then shows the results in a final report.
 
 We also have a separate tool called Reaction NLP.
 
-**SHOW:**
+Reaction NLP reads chemical reaction text and finds useful details from it.
 
-Open the home page, show the project name, and open the workspace.
-
-## 0:40–1:25 – What is HER2?
-
-**SAY:**
-
-First, what is HER2?
+## 2. What is HER2?
 
 HER2 is a protein found on the surface of some cells.
 
@@ -64,836 +48,1153 @@ This can send too many growth messages and help cancer cells grow faster.
 
 This is called HER2-positive breast cancer.
 
-That is why researchers study HER2.
+Our project studies small chemical molecules that may interact with the HER2 protein.
 
-Some existing medicines, such as Lapatinib, Neratinib, and Tucatinib, are designed to act on HER2.
+Our computer results do not prove that a molecule can treat cancer. Laboratory testing is still needed.
 
-Our project studies small molecules that may interact with this protein.
+## 3. Main parts of the project
 
-For docking, we use the HER2 structure 3RCD, Chain A.
+Our project has these main parts:
 
-Our results are computer predictions. They do not prove that a molecule can treat cancer.
+1. Main Flask application.
+2. Database.
+3. Scientific datasets.
+4. Trained AI models.
+5. Model training code.
+6. Backend services.
+7. Website pages.
+8. Protein and docking files.
+9. Prediction and report files.
+10. Supporting tools such as Reaction NLP, ChemBERTa, ReactionT5v2 and Z3.
 
-Laboratory testing is still needed.
+---
 
-**SHOW:**
+# PART B – Project folders and files
 
-Briefly show the About page if time permits, then return to the workspace.
+## 4. Main project folder
 
-## 1:25–2:20 – Data used in the project
+The main folder is:
 
-**SAY:**
+`HER2_AI_Drug_Discovery`
 
-We used information from public scientific databases.
+It contains the main application files and all important project folders.
 
-Our main HER2 data came from a database called ChEMBL.
+### Important files
 
-After cleaning the data, we had 2,344 unique molecules.
+| File | Simple explanation |
+|---|---|
+| `app.py` | Main Flask application. It connects the website pages and backend functions. |
+| `config.py` | Stores application settings and folder locations. |
+| `wsgi.py` | Starts the Flask application through the server entry point. |
+| `requirements.txt` | Lists the Python packages needed by the project. |
+| `README.md` | Gives project setup and usage information. |
+| `run.bat` | Helps start the application on Windows. |
+| `Dockerfile` | Tells Docker how to prepare the application environment. |
+| `docker-compose.yml` | Starts the application and connects its data folders. |
+| `.dockerignore` | Keeps selected files out of the Docker build. |
 
-We divided them into three groups.
+### Simple explanation
 
-1,875 molecules were used to train the model.
+`app.py` is the main file of our website.
 
-235 were used to compare and select the models.
+When a user opens a page or clicks an action, the Flask application handles the request and calls the required backend service.
 
-234 were kept for the final test.
+---
 
-We kept molecules with different main structures in different groups. This helps us test the model more fairly.
+## 5. Database folder
 
-For other molecule checks, we used five MoleculeNet datasets: BBBP, BACE, ClinTox, Tox21, and ESOL.
+Folder:
 
-Together, they cover 17 different prediction tasks.
+`database/`
 
-We also use the HER2 protein structure 3RCD for docking.
+This folder stores application information.
 
-Each dataset has its own purpose.
+| File or folder | Simple explanation |
+|---|---|
+| `models.py` | Defines the database tables. |
+| `extensions.py` | Sets up database-related tools used by Flask. |
+| `schema_compat.py` | Helps the application work with the existing database structure. |
+| `her2_web.db` | The main SQLite database file. |
+| `conformers/` | Stores 3D molecule files created during workflow runs. |
 
-**SHOW:**
+### What is SQLite?
 
-Show the dataset summary or training summary. Do not open large data files.
+SQLite is a small database system.
 
-## 2:20–3:40 – Our 41 AI model components
+Our application uses it to store information such as user accounts and workflow records.
 
-**SAY:**
+### What is the conformers folder?
 
-Our project has 41 machine-learning and deep-learning model components.
+A molecule can have different 3D shapes.
 
-Thirty-eight were trained in this project.
+The application saves generated molecule structures in this folder.
 
-Three were already trained models that we added to our system.
+The tree shows separate folders for users and workflow runs.
 
-First, we trained four models to predict possible HER2 activity.
+It also shows files ending in `.sdf` and `.mol`.
 
-They are ExtraTrees, Random Forest, XGBoost, and Support Vector Regression.
+These files store chemical structures.
 
-We compared them and selected ExtraTrees because it gave the best result on our validation data.
+### Simple explanation
 
-The model studies 2,071 pieces of information about each molecule.
+The database folder helps us save user information, workflow records and molecule files.
 
-These include a pattern that represents the molecule and 23 values about its properties.
+---
 
-On the final test set, ExtraTrees got an MAE of 0.5279 and an R-squared value of 0.6386.
+## 6. Datasets folder
 
-These numbers show how it performed on the test data. They do not guarantee the result for every new molecule.
+Folder:
 
-We also trained 17 standard machine-learning models and 17 graph-based deep-learning models for the MoleculeNet tasks.
+`datasets/`
 
-A graph-based model reads the molecule as connected atoms and bonds.
+This folder contains scientific data used by the project.
 
-Our three added models are ChEMU BioBERT, ReactionT5v2, and ChemBERTa.
+It has raw data and processed data.
 
-ChEMU BioBERT helps our Reaction NLP tool read chemistry text.
+- Raw data means the original downloaded data.
+- Processed data means data that has been cleaned and prepared.
 
-ReactionT5v2 is an optional tool that suggests possible starting chemicals for a target molecule.
+### 6.1 ChEMBL dataset
 
-ChemBERTa reads the text code of a molecule and creates a number-based description of it.
+Path:
 
-We also use RDKit, AutoDock Vina, and Z3. These are software tools, not part of the 41 model count.
+`datasets/processed/chembl/`
 
-**SHOW:**
+This dataset contains information about molecules tested against HER2.
 
-Show the model summary if available. Explain the groups; do not open every model file.
+We used it to train our HER2 prediction models.
 
-## 3:40–4:05 – Website pages
+After cleaning and standardising the records, we had 2,344 unique molecules.
 
-**SAY:**
+Important files include:
 
-The home page introduces the project.
+| File | Simple explanation |
+|---|---|
+| `unique_compounds.csv` | Contains unique molecule records. |
+| `her2_ic50_binding_compound_labels.csv` | Contains the prepared HER2 activity labels. |
+| `her2_ic50_binding_scaffold_splits.csv` | Shows which molecules belong to training, validation and test groups. |
+| `assays.csv` | Contains assay information. |
+| `target_metadata.json` | Contains information about the HER2 target. |
+| `processing_report.json` | Summarises data preparation. |
 
-The About page explains the project.
+### Simple explanation
 
-The Use Cases page shows how researchers may use it.
+ChEMBL gives us information about molecules and their measured HER2 activity.
 
-Users can register, log in, and open their own workspace.
+We use this information to train and test our HER2 prediction models.
 
-The Profile page shows account details.
+### 6.2 MoleculeNet dataset
 
-The workspace also keeps earlier runs, so users can return to their saved work.
+Path:
 
-**SHOW:**
+`datasets/processed/moleculenet/`
 
-Show the workspace and one saved run.
+MoleculeNet provides datasets for checking different molecule properties.
 
-## 4:05–4:40 – Step 1: Molecule Input
+Our project uses five datasets.
 
-**SAY:**
+| Dataset | What it checks |
+|---|---|
+| BBBP | Whether a molecule may cross the blood-brain barrier. |
+| BACE | Activity related to the BACE-1 protein. |
+| ClinTox | Drug approval and clinical toxicity information. |
+| Tox21 | Different toxicity-related tests. |
+| ESOL | How well a molecule may dissolve in water. |
 
-The first step is Molecule Input.
+Together, these datasets contain 17 prediction tasks.
 
-The user can enter a molecule using a text code called SMILES.
+### Simple explanation
 
-SMILES is a way to write a chemical structure using letters and symbols.
+MoleculeNet helps our application estimate different properties of a molecule.
 
-The user can also upload a CSV file with up to 500 rows.
+These results are computer predictions, not laboratory results.
 
-RDKit checks whether the structure can be read correctly.
+### 6.3 PDBBind dataset
 
-The system then creates a standard version of the molecule and a unique ID called an InChIKey.
+Path:
 
-This ID helps us track the same molecule through the workflow.
+`datasets/processed/pdbbind/`
 
-**SHOW:**
+This folder contains records about protein and molecule complexes.
 
-Show the SMILES field and the CSV upload option.
+It includes information related to binding measurements and protein structures.
 
-## 4:40–6:05 – Step 2: Initial Molecular Analysis
+### Simple explanation
 
-**SAY:**
+PDBBind provides additional research information about how molecules and proteins may interact.
 
-The second step is Initial Molecular Analysis.
+### 6.4 USPTO-50K dataset
 
-Our ExtraTrees model estimates the possible activity of the molecule against HER2.
+Path:
+
+`datasets/processed/uspto50k/`
+
+This folder contains chemical reaction data.
+
+It has training, validation and test files.
+
+### Simple explanation
+
+USPTO-50K contains examples of chemical reactions.
+
+It supports our separate retrosynthesis research and evaluation work.
+
+### 6.5 Protein and ligand files
+
+Important files:
+
+- `datasets/protein/3RCD.pdb`
+- `datasets/ligand/03P_ideal.sdf`
+
+The first file contains the HER2 protein structure.
+
+The second file contains the reference molecule structure used during docking preparation.
+
+### 6.6 Raw data folder
+
+Path:
+
+`datasets/raw/`
+
+This folder contains original downloaded datasets.
+
+It includes ChEMBL, MoleculeNet, PDBBind and USPTO-50K data.
+
+### Simple explanation
+
+The raw folder keeps the original data.
+
+The processed folder keeps the cleaned data that is ready for project tasks.
+
+---
+
+## 7. Models folder
+
+Folder:
+
+`models/`
+
+This folder stores trained model files and their information.
+
+The project has 41 reported ML/DL model components:
+
+- 38 trained in this project.
+- 3 pretrained models added to the project.
+
+### 7.1 HER2 models
+
+Path:
+
+`models/her2_models/`
+
+We have four HER2 prediction models.
+
+| Model | Simple explanation |
+|---|---|
+| ExtraTrees | Uses many decision trees to make a prediction. |
+| Random Forest | Combines predictions from many decision trees. |
+| XGBoost | Builds decision trees step by step to improve results. |
+| SVR | A machine-learning method used to predict a number. |
+
+We compared the four models.
+
+ExtraTrees was selected as the main HER2 model based on validation performance.
+
+The folder also contains model settings and information files.
+
+### 7.2 MoleculeNet classical models
+
+Path:
+
+`models/moleculenet/`
+
+This folder contains 17 saved classical machine-learning model instances.
+
+Each task has its own saved model and result files.
+
+Some folders also contain:
+
+- `best_model.joblib`
+- `metrics.json`
+- `metadata.json`
+- `test_predictions.csv`
+- `model_comparison.png`
+
+### Simple explanation
+
+These files store the trained models and show how they performed.
+
+### 7.3 MoleculeNet GNN models
+
+Path:
+
+`models/moleculenet_gnn/`
+
+This folder contains 17 saved graph-based deep-learning model instances.
+
+A molecule contains atoms and bonds.
+
+A graph-based model learns from how those atoms are connected.
+
+The saved model files use the `.pt` extension.
+
+### Simple explanation
+
+These models study a molecule by looking at its connected atoms and bonds.
+
+### 7.4 Retrosynthesis demo results
+
+Path:
+
+`models/multistep_retrosynthesis_demo/`
+
+The tree shows these files:
+
+- `complete_reaction_tree.json`
+- `reaction_steps.json`
+- `route_summary.json`
+- `selected_candidate.json`
+- `terminal_stock_evidence.json`
+- `z3_validation.json`
+
+These are saved results from a multistep retrosynthesis demonstration.
+
+### 7.5 Retrosynthesis settings
+
+Path:
+
+`models/retrosynthesis/retrosynthesis_config.json`
+
+This file stores settings for the retrosynthesis module.
+
+### Simple explanation
+
+The models folder stores the trained AI models and some supporting model results.
+
+---
+
+## 8. Training folder
+
+Folder:
+
+`training/`
+
+This folder contains the code used to train our models.
+
+| File | Simple explanation |
+|---|---|
+| `train_her2_models.py` | Trains and compares the four HER2 models. |
+| `train_moleculenet_models.py` | Trains the classical MoleculeNet models. |
+| `train_moleculenet_gnn.py` | Trains the MoleculeNet graph-based models. |
+| `moleculenet_gnn_models.py` | Contains the graph model definitions. |
+| `her2_training_config.json` | Stores HER2 training settings. |
+| `README.md` | Gives training instructions. |
+
+### How does model training work?
+
+1. We collect the scientific data.
+2. We clean the data.
+3. We prepare information about each molecule.
+4. We train different models.
+5. We compare their results.
+6. We save the selected models.
+7. The application loads those saved models when it needs to make predictions.
+
+### Simple explanation
+
+The training folder contains the code that teaches our models using scientific data.
+
+The models folder stores the trained model files.
+
+---
+
+## 9. Services folder
+
+Folder:
+
+`services/`
+
+This is one of the most important folders in our project.
+
+It contains the backend files that perform the main work.
+
+| File | Simple explanation |
+|---|---|
+| `her2_inference.py` | Uses the HER2 model to predict possible HER2 activity. |
+| `moleculenet_inference.py` | Runs the classical MoleculeNet models. |
+| `moleculenet_gnn_inference.py` | Runs the graph-based MoleculeNet models. |
+| `property_inference.py` | Collects the property prediction results. |
+| `molecular_quality.py` | Calculates molecule quality values such as QED, SA and PAINS. |
+| `molecule_generation.py` | Creates changed versions of a molecule using RDKit rules. |
+| `conformer3d.py` | Creates 3D molecule structures. |
+| `csv_validation.py` | Checks uploaded CSV files. |
+| `docking_results.py` | Reads and prepares docking result information. |
+| `docking_pose_analysis.py` | Checks the docked molecule position and nearby protein contacts. |
+| `workflow_service.py` | Supports the main five-step workflow. |
+| `candidate_ranking.py` | Helps compare and rank molecule candidates. |
+| `candidate_report.py` | Prepares the candidate report information. |
+| `chemberta_service.py` | Runs our optional ChemBERTa model. |
+| `reaction_nlp.py` | Runs the chemical information extraction process. |
+| `reaction_analysis.py` | Helps find reaction details from text. |
+| `retrosynthesis_inference.py` | Runs the ReactionT5v2 retrosynthesis function. |
+| `synthesis_constraints.py` | Contains the Z3 rule-checking functions. |
+| `building_block_catalogue.py` | Supports building-block information for synthesis work. |
+
+### Simple explanation
+
+The services folder connects the models and scientific tools to the website.
+
+When a user submits a molecule, the application calls the required services to process it and return the results.
+
+### Important difference
+
+Some services support the main five-step workflow.
+
+Other services, such as ChemBERTa, retrosynthesis and Z3, are supporting backend tools.
+
+They are not extra steps on the main workflow screen.
+
+---
+
+## 10. Hugging Face model cache
+
+Folder:
+
+`hf_cache/`
+
+This folder stores downloaded pretrained model files.
+
+The tree shows three model folders.
+
+### 10.1 ChEMU BioBERT
+
+Used by our Reaction NLP tool.
+
+It helps find chemical names and reaction details from text.
+
+### 10.2 ReactionT5v2
+
+Used for retrosynthesis.
+
+It suggests possible starting chemicals for a target molecule.
+
+### 10.3 ChemBERTa-77M-MLM
+
+Used as an optional molecular language model.
+
+It can:
+
+- Read SMILES text.
+- Create number-based molecule descriptions.
+- Predict a missing token in a SMILES sequence.
+
+### Simple explanation
+
+The Hugging Face cache stores the downloaded AI model files so the application can load them.
+
+---
+
+## 11. Prepared folder
+
+Folder:
+
+`prepared/`
+
+This folder contains protein and molecule files prepared for docking.
+
+Important files include:
+
+| File | Simple explanation |
+|---|---|
+| `receptor_chain_A.pdb` | Prepared HER2 Chain A protein file. |
+| `reference_ligand_03P.sdf` | Reference molecule file. |
+| `preparation_report.txt` | A readable summary of protein preparation. |
+| `preparation_report.json` | The same type of information in JSON format. |
+| `receptor_3RCD_chainA.pdbqt` | Protein file prepared for AutoDock Vina. |
+| `receptor_3RCD_chainA_hydrogens.pdb` | Protein file with hydrogens for viewing and contact analysis. |
+| `docking_manifest.json` | Docking preparation information. |
+
+### Docking folder
+
+Path:
+
+`prepared/docking/`
+
+This folder contains:
+
+- Prepared protein files.
+- Reference docking files.
+- Control docking results.
+- Redocking results.
+- New candidate docking results.
+- Analogue docking results.
+- Reproducibility results.
+- Workflow docking results.
+
+### Simple explanation
+
+The prepared folder contains the protein and molecule files needed for docking.
+
+It also stores the docking results created by the project.
+
+---
+
+## 12. Predictions folder
+
+Folder:
+
+`predictions/`
+
+This folder contains saved prediction and report files.
+
+The tree shows:
+
+| File | Simple explanation |
+|---|---|
+| `consolidated_candidate_report.json` | Combined candidate report information. |
+| `her2_docking_results.csv` | Docking result table. |
+| `her2_invalid_inputs_example.csv` | Example of invalid input records. |
+| `her2_predictions_example.csv` | Example HER2 prediction results. |
+| `her2_prediction_summary_example.json` | Example prediction summary. |
+
+### Simple explanation
+
+This folder keeps prediction examples and saved result information.
+
+---
+
+## 13. Reports folder
+
+Folder:
+
+`reports/`
+
+The tree shows two files:
+
+- `synopsis_benchmark_report.md`
+- `synopsis_benchmark_report.json`
+
+These files store benchmark results.
+
+The Markdown file is easy for people to read.
+
+The JSON file stores the report data in a structured format.
+
+---
+
+## 14. Scripts folder
+
+Folder:
+
+`scripts/`
+
+This folder contains scripts for separate project tasks.
+
+| File | Simple explanation |
+|---|---|
+| `calibrate_moleculenet_thresholds.py` | Sets prediction cut-off values for MoleculeNet tasks. |
+| `dock_selected_candidates.py` | Runs docking for selected molecules. |
+| `evaluate_synopsis_benchmarks.py` | Runs benchmark checks. |
+| `generate_presentation_assets.py` | Creates charts and images for the presentation. |
+| `her2_baseline_features.py` | Prepares molecule information for HER2 prediction. |
+| `predict_her2_candidates.py` | Runs HER2 candidate predictions. |
+| `run_multistep_demo.py` | Runs the multistep retrosynthesis demo. |
+| `validate_new_docking.py` | Checks docking results. |
+
+### Simple explanation
+
+The scripts folder contains separate programs used for training support, prediction, docking, testing and report preparation.
+
+---
+
+## 15. Templates folder
+
+Folder:
+
+`templates/`
+
+This folder contains the HTML files for the website pages.
+
+| File | Simple explanation |
+|---|---|
+| `home.html` | Home page. |
+| `about.html` | About the project. |
+| `use_cases.html` | Project use cases. |
+| `contact.html` | Contact form. |
+| `login.html` | Login page. |
+| `register.html` | Account creation page. |
+| `profile.html` | User profile page. |
+| `dashboard.html` | Dashboard page. |
+| `workflow.html` | Main five-step workflow page. |
+| `reaction_nlp.html` | Reaction NLP input page. |
+| `reaction_nlp_result.html` | Reaction NLP result page. |
+| `history.html` | Previous workflow history. |
+| `predictions.html` | Prediction page. |
+| `prediction_result.html` | Prediction result page. |
+| `generation.html` | Molecule generation page. |
+| `generation_result.html` | Molecule generation result page. |
+| `base.html` | Common layout used by website pages. |
+
+It also contains error pages:
+
+- `400.html`
+- `404.html`
+- `500.html`
+
+The `components/` folder contains shared design files, icons and Tailwind setup files.
+
+### Simple explanation
+
+The templates folder contains the pages that users see in the browser.
+
+---
+
+## 16. Static folder
+
+Folder:
+
+`static/`
+
+This folder contains website images and JavaScript files.
+
+### JavaScript files
+
+| File | Simple explanation |
+|---|---|
+| `app.js` | Main website interactions. |
+| `generation.js` | Interactions for molecule generation. |
+| `predictions.js` | Interactions for prediction pages. |
+
+### Images folder
+
+`static/images/`
+
+The tree shows charts and images related to:
+
+- Model comparison.
+- Prediction results.
+- Docking scores.
+- Molecular interactions.
+
+### Simple explanation
+
+Templates show the pages.
+
+JavaScript helps the buttons and page actions work.
+
+Images folder stores charts and other pictures used by the website.
+
+---
+
+## 17. Docker folder
+
+Folder:
+
+`docker/`
+
+The tree shows:
+
+`entrypoint.sh`
+
+This script is used when the Docker container starts.
+
+### What is Docker?
+
+Docker helps run the application with the required software in one prepared environment.
+
+It reduces setup problems between different computers.
+
+### Simple explanation
+
+Docker helps us start the application in a prepared environment instead of manually setting up every dependency.
+
+---
+
+## 18. Final test dataset folder
+
+Folder:
+
+`final_test_dataset/`
+
+The tree shows:
+
+- `molecules_001.csv`
+- `molecules_002.csv`
+- `nlp.csv`
+
+These files are kept for testing and evaluation work.
+
+The exact purpose of each file should be confirmed from its content or the script that reads it.
+
+---
+
+## 19. Tests folder
+
+Folder:
+
+`tests/`
+
+The uploaded tree shows:
+
+`test_chemberta_service.py`
+
+This file tests the ChemBERTa service.
+
+It checks whether the service handles inputs and runs the model correctly.
+
+The tree only shows this one file in the top-level tests folder. Other test or verification scripts may be stored elsewhere.
+
+---
+
+# PART C – How the main application works
+
+## 20. Simple application flow
+
+1. The user opens the website.
+2. Flask receives the request.
+3. Flask opens the correct page.
+4. The user submits a molecule.
+5. The backend calls the required service.
+6. The service uses the required model or scientific tool.
+7. The result is returned to the website.
+8. The user sees the result.
+9. The application stores supported workflow information.
+
+### Simple explanation
+
+The frontend is what the user sees.
+
+The backend does the processing.
+
+The models make predictions.
+
+The database stores information.
+
+---
+
+# PART D – Main five-step workflow
+
+## 21. Step 1 – Molecule Input
+
+The user enters a molecule using SMILES.
+
+SMILES is a text code used to write a chemical structure.
+
+The user can also upload a CSV file.
+
+RDKit checks whether the molecule structure is valid.
+
+The system prepares a standard version of the molecule.
+
+It also creates an InChIKey.
+
+This is a unique chemical ID used to track the molecule.
+
+**Simple explanation:** In Step 1, the user gives the molecule and our system checks the input.
+
+## 22. Step 2 – Initial Molecular Analysis
+
+The system starts checking the molecule.
+
+First, the ExtraTrees model predicts its possible HER2 activity.
 
 The result is shown as pChEMBL and predicted IC50.
 
-These are model results, not laboratory measurements.
+Next, the system checks whether the molecule is similar to the training molecules.
 
-Next, we check the Applicability Domain.
+This is called the Applicability Domain check.
 
-This tells us how similar the new molecule is to the molecules used to train the model.
+The system also checks:
 
-If it is similar, the model has examples like it in its training data.
+- Molecular weight.
+- LogP.
+- TPSA.
+- QED.
+- SA Score.
+- PAINS.
+- ADMET results.
 
-If it is very different, the system gives a warning.
+Finally, RDKit creates a 3D view of the molecule.
 
-We also check the molecule's basic properties.
+**Simple explanation:** In Step 2, we check the possible HER2 activity and other important molecule properties.
 
-Molecular weight tells us how heavy it is.
+## 23. Step 3 – Molecular Analogue Generation
 
-LogP gives an idea of how it behaves in oily and watery surroundings.
+An analogue is a changed version of an original molecule.
 
-QED gives a general drug-like score.
+The system uses RDKit chemical rules to make changes.
 
-SA Score estimates how difficult it may be to make.
+It checks the new molecules.
 
-PAINS checks for certain patterns that may affect test results.
+It removes duplicate structures.
 
-We also run ADMET checks.
+ExtraTrees gives predicted HER2 scores to the generated analogues.
 
-ADMET means Absorption, Distribution, Metabolism, Excretion, and Toxicity.
+The default workflow shows three analogues.
 
-In simple words, these checks estimate how a substance may enter the body, move through it, change, leave the body, and cause harmful effects.
+**Simple explanation:** In Step 3, we create changed versions of the original molecule and compare their predicted results.
 
-Our system checks 17 MoleculeNet tasks.
-
-Finally, RDKit creates a 3D view of the molecule. The user can rotate and inspect it.
-
-**SHOW:**
-
-Show the HER2 result, similarity warning, properties, ADMET table, and 3D molecule.
-
-## 6:05–6:50 – Step 3: Molecular Analogue Generation
-
-**SAY:**
-
-The third step is Molecular Analogue Generation.
-
-An analogue is a changed version of the original molecule.
-
-For example, we can replace one part or add a small chemical group.
-
-We use predefined RDKit rules to make these changes.
-
-The system checks the new molecules and removes duplicates.
-
-ExtraTrees then gives each molecule a predicted HER2 score.
-
-By default, the website shows three analogues.
-
-The user can compare them with the original molecule.
-
-This step uses fixed chemical rules. It is not a neural network that creates molecules by itself.
-
-**SHOW:**
-
-Show the three analogues and their predicted scores.
-
-## 6:50–7:30 – Step 4: Generated Candidate Analysis
-
-**SAY:**
-
-The fourth step is Generated Candidate Analysis.
+## 24. Step 4 – Generated Candidate Analysis
 
 The user selects the analogues that need more checking.
 
-The system checks their drug-like score, how difficult they may be to make, and possible PAINS alerts.
+The system checks their properties again.
 
-It also runs the property and toxicity predictions.
+It runs ADMET predictions.
 
-A 3D view is created for each selected molecule.
+It calculates QED and SA Score.
 
-The user can compare the results and choose which ones should go to docking.
+It checks PAINS patterns.
 
-**SHOW:**
+It creates 3D structures.
 
-Show the candidate selection controls and the results for the selected analogues.
+**Simple explanation:** In Step 4, we study the selected analogues in more detail.
 
-## 7:30–8:50 – Step 5: HER2 Molecular Docking
+## 25. Step 5 – HER2 Molecular Docking
 
-**SAY:**
+Docking is a computer test.
 
-The fifth step is HER2 Molecular Docking.
+It estimates how a molecule may fit inside a protein.
 
-Docking is a computer test that estimates how a small molecule may fit inside a protein.
+We use HER2 structure 3RCD, Chain A.
 
-We use the HER2 protein structure 3RCD, Chain A.
+We use AutoDock Vina for docking.
 
-We use AutoDock Vina to run this test.
+The user can choose:
 
-The user can choose Full Docking or Rapid Screening.
+- Full Docking.
+- Rapid Screening.
 
 Full Docking uses more search effort and takes longer.
 
-Rapid Screening uses less search effort and gives a quicker first result.
+Rapid Screening uses less search effort and is faster.
 
-The system gives a score and a possible position for the molecule inside the protein.
+After docking, the system shows a score and a predicted molecule position.
 
-A more negative score is usually more favourable when we compare results using the same settings.
+The 3D viewer displays the protein and molecule together.
 
-But this score is not a laboratory measurement.
+The user can rotate and zoom the structure.
 
-After docking, the website shows the protein and molecule together in a 3D viewer.
+**Simple explanation:** In Step 5, we estimate how the selected molecules may fit inside the HER2 protein.
 
-The user can rotate the view and zoom in.
+## 26. Final HER2 Molecular Analysis Report
 
-The system also shows nearby parts of the protein and possible contacts.
-
-These contacts are computer estimates. They are not confirmed by a laboratory test.
-
-**SHOW:**
-
-Show a completed docking result, its score, and the 3D viewer. Rotate and zoom the view.
-
-## 8:50–9:35 – Final Report and Reaction NLP
-
-**SAY:**
-
-After Step 5, we show the Final HER2 Molecular Analysis Report.
+After Step 5, the final report appears.
 
 It brings the main results together.
 
-It shows the HER2 prediction, similarity check, molecule properties, ADMET results, warnings, and docking score when available.
+It shows:
+
+- HER2 prediction.
+- Similarity check.
+- Molecule properties.
+- ADMET results.
+- Warnings.
+- Docking results when available.
 
 The user can download the report as a CSV file.
 
-We also built a separate tool called Reaction NLP.
+**Simple explanation:** The final report helps users compare the original molecule and its analogues in one place.
 
-A user can paste reaction text or upload a TXT, PDF, or DOCX file.
+---
 
-ChEMU BioBERT helps find starting chemicals, other chemicals used in the reaction, solvents, and products.
+# PART E – Separate and optional tools
 
-It can also find temperature, time, and yield when those details are written in the text.
+## 27. Reaction NLP
 
-Other text rules help find amounts and quantities.
+Reaction NLP is a separate tool.
+
+It is not Step 6 of the main workflow.
+
+The user can paste reaction text or upload a TXT, PDF or DOCX file.
+
+ChEMU BioBERT helps find chemical information from the text.
+
+It can find:
+
+- Starting materials.
+- Reagents and catalysts.
+- Solvents.
+- Reaction products.
+- Temperature.
+- Time.
+- Yield.
+
+Text rules also help find amounts and quantities.
 
 PubChem helps check chemical names.
 
-If a detail is missing, the system shows NOT_FOUND instead of guessing.
+When a detail is missing, the system can show `NOT_FOUND`.
 
-Reaction NLP is a separate tool. It is not Step 6 of the main workflow.
+**Simple explanation:** Reaction NLP reads chemical reaction documents and collects the important details.
 
-**SHOW:**
+## 28. ChemBERTa
 
-Show the final report and CSV option. If time permits, show a saved Reaction NLP result.
+ChemBERTa is an optional backend model.
 
-## 9:35–10:00 – Supporting tools and conclusion
+It reads molecule information written as SMILES.
 
-**SAY:**
+It can create a number-based description of the molecule.
 
-We have also added ChemBERTa as an optional tool. It reads molecule text and creates a number-based description.
+It can also predict a missing token in a SMILES sequence.
 
-ReactionT5v2 and Z3 are also kept as supporting backend tools. They are not extra steps on the main screen.
+It is not the HER2 prediction model.
 
-Our project helps researchers study and compare molecules at an early stage.
+**Simple explanation:** ChemBERTa helps the computer understand molecule text.
 
-All results are computer predictions. Laboratory tests are needed before making claims about safety or treatment.
+## 29. ReactionT5v2
 
-To conclude, our project brings molecule checking, HER2 prediction, property checking, analogue creation, docking, 3D viewing, and reaction text extraction into one research platform.
+ReactionT5v2 is used for retrosynthesis.
 
-Thank you.
+Retrosynthesis means working backwards from a target molecule to possible starting chemicals.
 
-**SHOW:**
+It is kept as a supporting backend tool.
 
-Finish on the Final HER2 Molecular Analysis Report.
+It is not an extra step on the main five-step screen.
 
----
+**Simple explanation:** ReactionT5v2 suggests possible starting chemicals for making a target molecule.
 
-# PART B – Easy explanation of every important page
+## 30. Z3
 
-## 1. Home page
+Z3 is a rule-checking tool.
 
-- The home page is the first page of the website.
-- It introduces the project.
-- It tells visitors what the system is for.
-- It gives links to the other pages.
-- It is mainly for introducing the application.
-- The actual molecule analysis happens in the workspace.
+We give it a set of rules.
 
-## 2. About page
+It checks whether those rules can be satisfied together.
 
-- This page explains why we selected HER2.
-- It gives a simple introduction to the project.
-- It explains what the application can do.
-- It also explains that the results are computer predictions.
-- It does not claim that the application can treat cancer.
+The common results are:
 
-## 3. Use Cases page
+- SAT – The rules can be satisfied.
+- UNSAT – The rules cannot all be satisfied together.
+- UNKNOWN – The solver cannot decide.
 
-- This page explains who may use the application.
-- Researchers can use it to study molecules.
-- Students can use it to learn about computer-based drug research.
-- Researchers can compare related molecules.
-- They can review predicted properties.
-- They can inspect possible protein binding positions.
-- They can extract reaction details from research documents.
+Z3 does not prove that a molecule is safe or effective.
 
-## 4. Contact page
+It is a supporting backend tool, not an extra step on the main screen.
 
-- This page allows a visitor to send a message.
-- The form checks the information entered by the user.
-- The application stores the submitted message using its contact form process.
-- Explain only the controls that are visible in the current running version.
-
-## 5. Register page
-
-- A new user can create an account.
-- The user enters the details requested by the form.
-- The application stores the account information.
-- The password is protected using password hashing.
-
-## 6. Login page
-
-- A registered user can sign in.
-- The system checks the login details.
-- After a successful login, the user can open the workspace.
-- Each user can access their own saved work according to the application's access checks.
-
-## 7. Profile page
-
-- The profile page shows the user's account information.
-- The user can update the supported details.
-- The user can change the password using the available form.
-- The page may also show the user's run count.
-
-## 8. Drug Discovery Workspace
-
-- This is the main working area of the application.
-- It contains the five main steps.
-- It shows the user's workflow activity.
-- It provides access to earlier runs.
-- A user can return to a saved run rather than starting again.
-
-## 9. Workflow history
-
-- This area shows earlier workflow runs.
-- A user can select a previous run.
-- The application can reopen the saved results when available.
-- This is useful for comparing earlier work.
-- It also helps during a live demonstration.
-
-## 10. Step 1 – Molecule Input
-
-- The user enters a molecule using SMILES.
-- The user may upload a CSV file instead.
-- RDKit checks the input structure.
-- The system creates a standard form of the molecule.
-- The system creates an InChIKey for tracking.
-- A valid input only means the structure can be read.
-- It does not mean the molecule is active against HER2.
-
-## 11. Step 2 – Initial Molecular Analysis
-
-- The ExtraTrees model predicts possible HER2 activity.
-- The application shows pChEMBL and predicted IC50.
-- The Applicability Domain check compares the input with the training molecules.
-- The application calculates molecule properties.
-- It calculates QED and synthetic accessibility.
-- It checks PAINS patterns.
-- It runs the 17 MoleculeNet property and toxicity tasks.
-- It creates a free-molecule 3D view.
-- The results help the user understand the molecule before making analogues.
-
-## 12. Step 3 – Molecular Analogue Generation
-
-- The user selects the original molecule.
-- The system applies predefined chemical change rules.
-- It creates related molecules.
-- It checks whether the new structures are valid.
-- It removes duplicate structures.
-- ExtraTrees scores the remaining molecules.
-- The default screen shows three analogues.
-- This is rule-based generation, not a neural molecule generator.
-
-## 13. Step 4 – Generated Candidate Analysis
-
-- The user chooses which analogues to inspect.
-- The system repeats the property checks for those analogues.
-- It predicts the selected ADMET results.
-- It calculates QED and synthetic accessibility.
-- It checks PAINS patterns.
-- It creates 3D views.
-- The user chooses which candidates should go to docking.
-
-## 14. Step 5 – HER2 Molecular Docking
-
-- The system uses HER2 structure 3RCD, Chain A.
-- AutoDock Vina searches for possible molecule positions in the protein.
-- The result contains a predicted position and a score.
-- Full Docking uses exhaustiveness 8.
-- Rapid Screening uses exhaustiveness 2.
-- Rapid Screening is a faster first check.
-- Full and Rapid results should not be treated as the same test.
-- The 3D viewer shows the protein and molecule together.
-- The user can rotate and zoom the view.
-- The system estimates nearby contacts from the predicted position.
-
-## 15. Final HER2 Molecular Analysis Report
-
-- The report appears below Step 5.
-- It brings together the main results.
-- It shows the original molecule and selected analogues.
-- It shows HER2 predictions.
-- It shows similarity warnings.
-- It shows molecule quality results.
-- It shows ADMET results.
-- It shows docking results when docking has been completed.
-- It shows warnings that need attention.
-- The user can download the report as CSV.
-
-## 16. Reaction NLP page
-
-- Reaction NLP is a separate research tool.
-- The user can paste reaction text.
-- The user can upload TXT, PDF, or DOCX files.
-- ChEMU BioBERT finds chemical names and reaction details.
-- Text rules help find amounts and quantities.
-- PubChem helps check chemical identities.
-- Missing details are shown as NOT_FOUND.
-- It does not invent values that are missing from the source.
-- It is separate from the five-step drug discovery workflow.
+**Simple explanation:** Z3 checks whether a set of project rules can be followed together.
 
 ---
 
-# PART C – Important technical words in very simple English
+# PART F – Simple explanation for presentation
 
-| Technical word | Easy meaning |
+## 31. Explain the complete project
+
+Our project is a web application for HER2-related molecule research.
+
+First, users can enter a molecule using SMILES or upload a CSV file.
+
+The system checks the molecule and predicts its possible HER2 activity.
+
+It also checks different properties, including toxicity-related results.
+
+Next, the system creates similar molecules using RDKit chemical rules.
+
+Users can select those molecules and check them in more detail.
+
+After that, we use AutoDock Vina to estimate how the molecules may fit into the HER2 protein.
+
+The application shows the results in a 3D viewer.
+
+Finally, the user can see and download the complete analysis report.
+
+We also have a separate Reaction NLP tool. It reads chemical reaction documents and extracts important information.
+
+We use different AI models and scientific tools for these tasks.
+
+All our results are computer predictions. Laboratory testing is still required.
+
+---
+
+# PART G – Important words in simple English
+
+| Word | Easy meaning |
 |---|---|
-| HER2 | A protein that can send cell-growth messages. |
-| ERBB2 | The name of the gene that makes the HER2 protein. |
-| HER2-positive | A cancer type where there is too much HER2. |
-| Small molecule | A small chemical substance made of atoms. |
-| Drug discovery | Research to find or improve possible medicines. |
-| SMILES | A text code that describes a molecule. |
-| ChEMBL | A public database of chemical and drug research information. |
-| MoleculeNet | A collection of datasets used to test molecule prediction models. |
-| RDKit | Software that reads and checks chemical structures. |
-| InChIKey | A short ID used to identify a chemical structure. |
-| pChEMBL | A number used to describe how strongly a substance may act on a target. |
-| IC50 | A lab measure of how much substance is needed to reduce a measured activity by half. |
-| Applicability Domain | A check showing how similar a new molecule is to the model's training examples. |
-| Fingerprint | A list of numbers that represents parts of a molecule. |
-| Descriptor | A number that describes one property of a molecule. |
-| ExtraTrees | A machine-learning method that combines many decision trees. |
-| Random Forest | A method that combines the results of many decision trees. |
-| XGBoost | A machine-learning method that builds decision trees in sequence. |
-| SVR | A method used to predict a number from input features. |
-| GNN | A deep-learning model that reads atoms and bonds as a connected graph. |
-| ADMET | Checks about how a substance may enter, move through, change inside, leave, and affect the body. |
-| BBBP | A dataset about whether molecules may cross the blood-brain barrier. |
-| BACE | A dataset about activity against the BACE-1 protein. |
-| ClinTox | A dataset with drug approval and clinical toxicity information. |
-| Tox21 | A set of tests about possible toxic effects. |
-| ESOL | A dataset used to estimate how well a molecule dissolves in water. |
-| QED | A score that gives a general idea of drug-like properties. |
-| SA Score | A score that estimates how difficult a molecule may be to make. |
-| PAINS | A check for chemical patterns that may cause misleading test results. |
-| Analogue | A molecule made by changing part of another molecule. |
-| Reaction SMARTS | A set of written rules that describes a chemical change. |
+| HER2 | A protein that helps send cell-growth messages. |
+| SMILES | Text code for a chemical molecule. |
+| ChEMBL | A public database of chemical research. |
+| MoleculeNet | Datasets used for molecule prediction tasks. |
+| RDKit | Software for working with chemical structures. |
+| InChIKey | A unique ID for a chemical structure. |
+| ExtraTrees | A model that uses many decision trees. |
+| Random Forest | A model that combines many decision trees. |
+| XGBoost | A model that improves predictions step by step. |
+| SVR | A model used to predict numerical values. |
+| GNN | A model that learns from connected atoms and bonds. |
+| ADMET | Checks how a substance may behave in the body. |
+| QED | A general drug-like score. |
+| SA Score | An estimate of how difficult a molecule may be to make. |
+| PAINS | A check for chemical patterns that may affect test results. |
+| Analogue | A changed version of a molecule. |
 | Conformer | One possible 3D shape of a molecule. |
-| Docking | A computer test that estimates how a molecule may fit into a protein. |
-| AutoDock Vina | The software used in this project to run docking. |
-| Meeko | A tool that helps prepare molecules for docking. |
-| Docking score | A computer score for a predicted molecule position. |
-| 3Dmol.js | The web tool used to display the protein and molecule in 3D. |
-| Hydrogen bond | A type of attraction that can form between suitable parts of molecules. |
-| Hydrophobic contact | A close contact between parts that tend to avoid water. |
-| BioBERT | A language model trained for biological and chemical text. |
-| ChEMU BioBERT | The model used to find chemical reaction details in Reaction NLP. |
-| ChemBERTa | A model that reads molecule text and creates number-based representations. |
-| Embedding | A list of numbers that represents information about an input. |
-| Masked-token prediction | Guessing a missing part of a text sequence. |
-| ReactionT5v2 | A model used to suggest possible starting chemicals for a target molecule. |
-| Retrosynthesis | Working backwards from a target molecule to possible starting chemicals. |
-| Z3 | Software that checks whether written rules can be satisfied together. |
-| SAT | The supplied rules can all be satisfied. |
-| UNSAT | The supplied rules conflict with each other. |
-| UNKNOWN | The solver could not decide the result. |
-| PDB 3RCD | The code for the HER2 protein structure used in our docking work. |
-| Chain A | One selected part of the protein structure. |
-| USPTO-50K | A public dataset of chemical reactions. |
-| CPU | The main processor in a computer. |
+| Docking | A computer test of how a molecule may fit into a protein. |
+| AutoDock Vina | The software used for docking in this project. |
+| 3Dmol.js | The tool used to display the protein in 3D. |
+| BioBERT | An AI model that reads biological and chemical text. |
+| ChemBERTa | An AI model that reads molecule text. |
+| ReactionT5v2 | A model that suggests possible starting chemicals. |
+| Retrosynthesis | Working backwards to find possible starting chemicals. |
+| Z3 | Software that checks written rules. |
 | Docker | Software that runs the application in a prepared environment. |
-| Flask | The Python framework used to build the web application. |
-| SQLite | The database used to store application information. |
-| CSV | A table-like file that can be opened in spreadsheet software. |
+| Flask | The Python tool used to build our website backend. |
+| SQLite | The database used by our application. |
+| CSV | A table file that can be opened in Excel. |
 
 ---
 
-# PART D – Simple answers for common viva questions
+# PART H – Common viva questions
 
 ## 1. What is the main aim of your project?
 
-Our aim is to build a platform that helps researchers study small molecules for HER2-related cancer research.
-
-The system predicts properties, creates related molecules, and studies possible binding with the HER2 protein.
+Our aim is to build a platform that helps researchers study molecules for HER2-related cancer research.
 
 ## 2. Why did you choose HER2?
 
 HER2 is an important target in some types of breast cancer.
 
-Some cancer cells have too much HER2.
+Our project studies molecules that may interact with this protein.
 
-That makes it useful for a small-molecule research case study.
+## 3. How many models are in your project?
 
-## 3. What is HER2?
+Our reported inventory contains 41 ML/DL model components.
 
-HER2 is a protein that helps control cell-growth messages.
+Thirty-eight were trained in this project, and three are pretrained models.
 
-Too much HER2 can contribute to the growth of some cancer cells.
+## 4. What are the four HER2 models?
 
-## 4. What does your application do?
+ExtraTrees, Random Forest, XGBoost and SVR.
 
-It checks a molecule, predicts its possible HER2 activity, studies its properties, creates related molecules, and runs docking against the HER2 protein.
+## 5. Which is your main HER2 model?
 
-## 5. How many models are in your project?
+ExtraTrees is our selected HER2 model.
 
-The current project inventory contains 41 ML and DL model components.
+## 6. What is ChEMBL?
 
-Thirty-eight were trained in the project.
+ChEMBL is a public database with information about chemical molecules and their research activity.
 
-Three are pretrained models: ChEMU BioBERT, ReactionT5v2, and ChemBERTa.
+## 7. How many HER2 molecules did you use?
 
-## 6. What are the four HER2 models?
+We used 2,344 unique molecules after cleaning and standardisation.
 
-They are ExtraTrees, Random Forest, XGBoost, and Support Vector Regression.
+## 8. What is SMILES?
 
-We selected ExtraTrees as the main model after comparing their validation results.
+SMILES is a text code used to represent a chemical molecule.
 
-## 7. Why did you choose ExtraTrees?
+## 9. What is RDKit?
 
-Among the four tested models, ExtraTrees gave the best validation result for our HER2 prediction task.
+RDKit is software used to read, check and analyse molecules.
 
-## 8. What is ChEMBL?
+## 10. What is ADMET?
 
-ChEMBL is a public database that contains information about chemicals and their measured activity in research.
+ADMET checks how a substance may enter the body, move through it, change, leave and cause harmful effects.
 
-We used its HER2-related data to train our HER2 models.
+## 11. What is QED?
 
-## 9. How many HER2 molecules did you use?
+QED gives a general score related to drug-like properties.
 
-After cleaning and standardisation, we used 2,344 unique molecules.
+## 12. What is an analogue?
 
-## 10. Why did you split the data?
+An analogue is a changed version of an original molecule.
 
-We used separate groups to train the model, choose the model, and test it.
+## 13. How do you generate analogues?
 
-This helps us check how the model performs on data it did not use for training.
+We use predefined chemical rules in RDKit to make changes to the original molecule.
 
-## 11. What is SMILES?
+## 14. Do you use a neural molecule generator in the main workflow?
 
-SMILES is a text code used to write the structure of a chemical molecule.
+No. Our current main workflow uses RDKit chemical rules to generate analogues.
 
-## 12. What is RDKit?
+## 15. What is docking?
 
-RDKit is a software tool that reads and checks molecule structures.
+Docking is a computer test that estimates how a molecule may fit inside a protein.
 
-We use it for input checking, molecule properties, 3D structures, and analogue generation.
+## 16. Which docking software do you use?
 
-## 13. What is ADMET?
+We use AutoDock Vina.
 
-ADMET means Absorption, Distribution, Metabolism, Excretion, and Toxicity.
+## 17. Which HER2 protein structure do you use?
 
-It gives computer predictions about how a substance may behave in the body.
+We use PDB 3RCD, Chain A.
 
-## 14. Does your ADMET result prove that a drug is safe?
+## 18. What is the 3D viewer used for?
 
-No.
+It displays the protein and molecule together. Users can rotate and zoom the view.
 
-It is only a model prediction.
+## 19. What is Reaction NLP?
 
-Laboratory and other safety tests are needed.
+It reads chemical reaction text and extracts important details.
 
-## 15. What is Applicability Domain?
+## 20. What is ChemBERTa?
 
-It checks whether a new molecule is similar to the molecules used to train the HER2 model.
+It reads molecule text and creates number-based molecule information.
 
-If the new molecule is very different, the system gives a warning.
+## 21. What is ReactionT5v2?
 
-## 16. What is an analogue?
+It suggests possible starting chemicals for a target molecule.
 
-An analogue is a changed version of an existing molecule.
-
-We create analogues by applying predefined chemical rules.
-
-## 17. Does your project use a neural molecule generator?
-
-No.
-
-Our current main workflow uses RDKit chemical rules to create analogues and ExtraTrees to score them.
-
-## 18. Why do you use AutoDock Vina?
-
-We use AutoDock Vina to estimate how a molecule may fit into the HER2 protein binding area.
-
-It works with the CPU-based setup used for our application.
-
-## 19. What is the difference between Rapid and Full Docking?
-
-Rapid Screening uses less search effort and is faster.
-
-Full Docking uses more search effort and takes longer.
-
-Rapid results are for an early check and should not be treated as the same as Full Docking results.
-
-## 20. Does a good docking score prove that a molecule will work?
-
-No.
-
-It only gives a computer estimate of a possible fit.
-
-Testing in a laboratory is still needed.
-
-## 21. What does the 3D viewer show?
-
-It shows the HER2 protein and the docked molecule together.
-
-The user can rotate the view, zoom in, and inspect possible contacts.
-
-## 22. What is Reaction NLP?
-
-Reaction NLP reads chemical reaction text and finds details such as starting chemicals, reagents, solvents, products, temperature, time, and yield.
-
-## 23. What is ChEMU BioBERT used for?
-
-It helps find chemical names and reaction details in text and documents.
-
-## 24. What is ChemBERTa used for?
-
-ChemBERTa reads the text code of a molecule.
-
-Our optional service creates molecule embeddings and predicts missing text tokens.
-
-It is not the model used for HER2 activity prediction.
-
-## 25. What is ReactionT5v2 used for?
-
-It is an optional backend model that suggests possible starting chemicals for a target molecule.
-
-This is called retrosynthesis.
-
-## 26. What is Z3 used for?
+## 22. What is Z3?
 
 Z3 checks whether a set of written rules can be satisfied together.
 
-It does not prove that a molecule is safe or effective.
+## 23. Are ReactionT5v2 and Z3 part of the five main steps?
 
-## 27. Are ReactionT5v2 and Z3 part of the five main steps?
+No. They are supporting backend tools.
 
-No.
+## 24. What does the final report contain?
 
-They are supporting backend capabilities and are not shown as steps in the main five-step workspace.
+It combines HER2 predictions, molecule properties, ADMET results, warnings and docking results when available.
 
-## 28. Why is Reaction NLP separate?
+## 25. Does your project prove that a molecule can treat cancer?
 
-It has a different purpose.
-
-The main workflow studies molecules against HER2.
-
-Reaction NLP reads reaction descriptions and extracts their details.
-
-## 29. What does your final report contain?
-
-It brings together the HER2 prediction, similarity check, molecule properties, ADMET results, warnings, and docking results when available.
-
-## 30. What is the main limitation of your project?
-
-The results are computer predictions.
-
-The project does not include laboratory synthesis or biological testing.
-
-## 31. Can your application find a cure for breast cancer?
-
-No.
-
-It is a research-support tool for studying and comparing molecules.
-
-It cannot claim that a molecule can cure cancer.
-
-## 32. Why did you use Docker?
-
-Docker runs the application with its required software in a prepared environment.
-
-It makes the setup easier to repeat on another computer.
-
-## 33. Which database do you use?
-
-We use SQLite to store application information such as user and workflow records.
-
-## 34. Which backend framework do you use?
-
-We use Python and Flask for the backend web application.
-
-## 35. Which technology displays the 3D protein view?
-
-We use 3Dmol.js to show the protein and molecule in the browser.
-
-## 36. Why do you need a final report?
-
-The report puts the main results in one place.
-
-It helps researchers compare molecules without checking every section separately.
-
-## 37. Can the user analyse many molecules?
-
-Yes.
-
-The input page supports a CSV file with up to 500 rows.
-
-Larger jobs can use background processing and progress updates according to the configured workflow.
-
-## 38. What is the difference between Reaction NLP and retrosynthesis?
-
-Reaction NLP reads a reaction description and extracts information from it.
-
-Retrosynthesis starts with a target molecule and suggests possible starting chemicals.
-
-## 39. What is special about your platform?
-
-It brings molecule checking, HER2 prediction, property prediction, analogue generation, docking, 3D viewing, and reaction-text extraction into one web application.
-
-## 40. What work can be done in the future?
-
-Future work can include more molecule-generation methods, other docking methods, automatic linking between reaction evidence and synthesis routes, and support for more protein targets.
+No. Our project gives computer predictions. Laboratory testing is required.
 
 ---
 
-# PART E – Easy pronunciation practice
+# PART I – Remember these points
 
-| Word | Say it like this |
-|---|---|
-| HER2 | Her Two |
-| ERBB2 | E-R-B-B Two |
-| ChEMBL | Kem-B-L |
-| SMILES | Smiles |
-| RDKit | R-D-Kit |
-| ExtraTrees | Extra Trees |
-| XGBoost | Ex-Gee-Boost |
-| ADMET | Add-Met |
-| MoleculeNet | Molecule Net |
-| Applicability Domain | Ap-pli-ca-bil-i-ty Do-main |
-| QED | Q-E-D |
-| PAINS | Pains |
-| AutoDock Vina | Auto Dock Vee-na |
-| Meeko | Mee-ko |
-| ChemBERTa | Kem-Bert-a |
-| BioBERT | Bio-Bert |
-| ReactionT5v2 | Reaction Tee-Five Version Two |
-| Retrosynthesis | Retro-synthesis |
-| InChIKey | In-Chee-Key |
-| Tanimoto | Tan-i-mo-to |
+## The five main steps
 
----
-
-# PART F – Last-minute presentation checklist
-
-- Open the website before the evaluators arrive.
-- Log in before starting the presentation.
-- Keep one completed workflow ready.
-- Keep the original molecule and its analogues ready.
-- Confirm the docking result is already available.
-- Check that the 3D viewer opens correctly.
-- Keep the final report ready.
-- Keep a Reaction NLP example ready in another browser tab.
-- Do not run a new long docking job unless asked.
-- Do not read the long model list unless asked.
-- Explain a technical word immediately using its easy meaning.
-- Speak one sentence at a time.
-- Pause after showing each result.
-- If you forget a word, explain the idea in your own simple words.
-- Do not claim that a prediction is a laboratory result.
-- Do not claim that the project has proved a cancer treatment.
-- Finish by explaining that laboratory testing is still needed.
-
-## The five steps to remember
-
-1. **Input:** Enter the molecule.
-2. **Initial Analysis:** Check its HER2 prediction and properties.
-3. **Generate Analogues:** Make changed versions of the molecule.
-4. **Candidate Analysis:** Check the selected changed molecules.
-5. **Docking:** Estimate how the molecules may fit into HER2.
+1. Molecule Input.
+2. Initial Molecular Analysis.
+3. Molecular Analogue Generation.
+4. Generated Candidate Analysis.
+5. HER2 Molecular Docking.
 
 After Step 5, show the Final HER2 Molecular Analysis Report.
 
 Reaction NLP is a separate tool.
 
-**Remember:** You do not need to sound like a textbook. Explain what the system does in clear, simple English.
+ChemBERTa, ReactionT5v2 and Z3 are supporting backend tools.
+
+## Folder names to remember
+
+| Folder | Remember it as |
+|---|---|
+| `database/` | Stores application information. |
+| `datasets/` | Stores scientific data. |
+| `models/` | Stores trained model files. |
+| `training/` | Contains model training code. |
+| `services/` | Performs backend processing. |
+| `templates/` | Contains website pages. |
+| `static/` | Contains JavaScript and images. |
+| `prepared/` | Stores prepared protein and docking files. |
+| `predictions/` | Stores prediction outputs. |
+| `reports/` | Stores benchmark reports. |
+| `scripts/` | Contains separate project scripts. |
+| `hf_cache/` | Stores pretrained AI model files. |
+
+## Final explanation
+
+Our project brings different molecule research tasks into one web application.
+
+The main workflow has five steps.
+
+It checks molecules, predicts possible HER2 activity, creates analogues, studies their properties and runs docking.
+
+The final report brings the main results together.
+
+Reaction NLP is available separately to read chemical reaction documents.
+
+The supporting models and tools provide additional research capabilities.
+
+**Remember:** Explain what each part does in your own simple words. Do not claim that computer predictions prove a medicine is safe or effective.
